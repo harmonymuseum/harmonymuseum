@@ -110,12 +110,14 @@
       "era": "harmonist",
       "inTown": true,
       "needsConfirmation": false,
+      "address": "550 Main St",
       "description": "Home of Harmonists Jacob and Maria Neff.",
       "lat": 40.801774,
       "lng": -80.127592,
       "geo": {
         "source": "interpolated",
-        "approximate": true
+        "approximate": false,
+        "note": "2026-12-01: position confirmed by the museum as 550 Main St."
       }
     },
     {
@@ -133,11 +135,12 @@
       "ownedByMuseum": true,
       "address": "546 Main St",
       "description": "Andrew Ziegler, a grandson of Abraham Ziegler, built this structure in Middle Lancaster; it was relocated to its present site in 1976. Area children learn pioneer crafts here.",
-      "lat": 40.801736,
-      "lng": -80.127574,
+      "lat": 40.802247,
+      "lng": -80.127921,
       "geo": {
-        "source": "nominatim-house",
-        "approximate": false
+        "source": "museum-correction",
+        "approximate": false,
+        "note": "2026-12-01: the museum says the OSM geocode for 546 put this on top of Neff Haus (550). Placed by the museum on the small building just north of 538 Main St, between it and Grace Church."
       }
     },
     {
