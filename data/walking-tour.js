@@ -215,11 +215,12 @@ window.WALKING_TOUR = {
    "inTown": true,
    "needsConfirmation": false,
    "description": "The 1807 Harmonist store, where Society members obtained the goods they needed in daily life. It also has a wine cellar, and its attic was a granary.",
-   "lat": 40.802719,
-   "lng": -80.128566,
+   "lat": 40.802809,
+   "lng": -80.128163,
    "geo": {
-    "source": "interpolated",
-    "approximate": true
+    "source": "museum-correction",
+    "approximate": false,
+    "note": "2026-12-01: placed by the museum on the same building as Lagerhaus Bakery (OSM way 380634616); pin set on the Main St side so the map's bakery label stays readable."
    },
    "museumRuling": "'Stohr' spelling confirmed by the museum 2026-09-15."
   },
@@ -312,11 +313,12 @@ window.WALKING_TOUR = {
    "inTown": true,
    "needsConfirmation": false,
    "description": "A brick and frame structure that burned in the 1850s, rebuilt as the two-story Beahm Hotel. The third story and Victorian addition were added around the 1890s.",
-   "lat": 40.803026,
-   "lng": -80.128,
+   "lat": 40.802956,
+   "lng": -80.127831,
    "geo": {
-    "source": "interpolated",
-    "approximate": true
+    "source": "museum-correction",
+    "approximate": false,
+    "note": "2026-12-01: museum confirmed the building; pin moved from its corner to the middle (OSM way 379944785)."
    },
    "museumRuling": "Name confirmed by the museum 2026-09-15."
   },
