@@ -451,6 +451,8 @@ section.spot{padding:0}
   document.getElementById("spotText").textContent = on.text;
   var a = document.getElementById("spotLink");
   if (on.link) { a.textContent = on.linkText; a.href = on.link; } else a.hidden = true;
+  /* no ticket button → the link is the band's one solid red button */
+  if (!on.tickets) a.classList.remove("onphoto");
   if (on.tickets) {
     var tk = document.getElementById("spotTickets"); tk.href = on.tickets; tk.hidden = false;
     if (on.ticketsText) tk.textContent = on.ticketsText;
