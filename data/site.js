@@ -165,7 +165,7 @@ window.SITE = {
       start: "2026-12-08", end: "2026-12-31",
       label: "Thursday, December 31\n3:30 – 6 p.m.",
       title: "Silvester — New Year's Eve, German style",
-      text: "We ring in the New Year at 6 p.m.",
+      text: "In downtown Harmony. We ring in the New Year at 6 p.m.",
       link: "news.html#silvester",
       linkText: "News & events"
     },
@@ -199,7 +199,7 @@ window.SITE = {
       where: "Downtown Harmony", link: "news.html#weihnachtsmarkt", note: "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
       tickets: "https://www.eventbrite.com/e/christmas-market-tickets-2001402543885" },
     { date: "2026-12-31", time: "3:30 – 6 p.m.", title: "Silvester — New Year's Eve, German style",
-      link: "news.html#silvester", note: "The ball drops at 6 p.m." }
+      where: "Downtown Harmony", link: "news.html#silvester", note: "The ball drops and the fireworks begin at 6 p.m." }
   ],
 
   /* Rental venues and fees — confirmed by the museum 2026-09-15. A refundable security
