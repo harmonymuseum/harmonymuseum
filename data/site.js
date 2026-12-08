@@ -159,11 +159,11 @@ window.SITE = {
      Leave the array empty for no band. Test with ?today=YYYY-MM-DD.
      Optional: tickets (an outside ticket page) — becomes the red button; link turns into the plain one.
      Optional: ticketsText (the red button's words; default "Get tickets on Eventbrite").
-     label and link may be left out. */
+     label and link may be left out. In label, \n starts a new line. */
   spotlight: [
     {
       start: "2026-12-08", end: "2026-12-31",
-      label: "Thursday, December 31 · 3:30 – 6 p.m.",
+      label: "Thursday, December 31\n3:30 – 6 p.m.",
       title: "Silvester — New Year's Eve, German style",
       text: "We ring in the New Year at 6 p.m.",
       link: "news.html#silvester",
