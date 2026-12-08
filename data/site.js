@@ -162,13 +162,12 @@ window.SITE = {
      label and link may be left out. */
   spotlight: [
     {
-      start: "2026-11-16", end: "2026-12-31",
-      title: "Thank you for making our Christmas Market a success!",
-      text: "Want to support Harmony’s history all year? Become a member →",
-      link: "news.html#weihnachtsmarkt",
-      linkText: "See the photos",
-      tickets: "https://www.zeffy.com/en-US/ticketing/historic-harmony-incs-memberships",
-      ticketsText: "Become a member"
+      start: "2026-12-08", end: "2026-12-31",
+      label: "Thursday, December 31 · 3:30 – 6 p.m.",
+      title: "Silvester — New Year's Eve, German style",
+      text: "Glühwein, a Christmas tree and wreath toss, and activities for the kids. We ring in the New Year at 6 p.m.",
+      link: "news.html#silvester",
+      linkText: "News & events"
     },
     {
       start: "2026-10-01", end: "2026-11-15",
@@ -199,8 +198,8 @@ window.SITE = {
     { date: "2026-11-15", time: "12 – 4 p.m.", title: "Weihnachtsmarkt — German Christmas Market, day two",
       where: "Downtown Harmony", link: "news.html#weihnachtsmarkt", note: "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
       tickets: "https://www.eventbrite.com/e/christmas-market-tickets-2001402543885" },
-    { date: "2026-12-31", title: "Silvester — New Year's Eve, German style",
-      note: "Details to be announced" }
+    { date: "2026-12-31", time: "3:30 – 6 p.m.", title: "Silvester — New Year's Eve, German style",
+      link: "news.html#silvester", note: "We ring in the New Year at 6 p.m." }
   ],
 
   /* Rental venues and fees — confirmed by the museum 2026-09-15. A refundable security
