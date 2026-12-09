@@ -196,7 +196,8 @@
       '<div class="t">' + e.title + (e.where || e.note ? '<small>' + [e.where, e.note].filter(Boolean).join(" · ") + '</small>' : "") + '</div>' +
       '<div class="acts">' +
       (e.tickets ? '<a class="go" href="' + e.tickets + '" target="_blank" rel="noopener">Tickets on Eventbrite &rarr;</a>' : "") +
-      (e.link ? '<a class="go" href="' + e.link + '">Details &rarr;</a>' : "") + '</div></div>';
+      /* no "Details" link when the details are further down this same page */
+      (e.link && e.link.indexOf("news.html") !== 0 ? '<a class="go" href="' + e.link + '">Details &rarr;</a>' : "") + '</div></div>';
   }).join("") : '<div class="ev"><div class="t">Nothing scheduled yet — check the <a href="calendar.html">calendar</a> for tour days.</div></div>';
 })();
 /* Christmas Market reel — Instagram's embed loads only when the visitor clicks (same as the homepage) */
