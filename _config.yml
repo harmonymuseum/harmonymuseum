@@ -10,4 +10,3 @@ exclude:
   - data/walking-tour.json
   - CLAUDE.md
   - REPORT.md
-  - netlify.toml
