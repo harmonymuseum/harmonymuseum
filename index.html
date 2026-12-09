@@ -181,6 +181,66 @@ section.spot{padding:0}
 
 .note{background:var(--ink-deep);color:rgba(233,227,212,.55);font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:16px 0;text-align:center;line-height:1.8}
 </style>
+<script type="application/ld+json" id="schema">
+{
+ "@context": "https://schema.org",
+ "@type": "Museum",
+ "@id": "https://harmonymuseum.org/#museum",
+ "name": "Harmony Museum",
+ "url": "https://harmonymuseum.org/",
+ "description": "Inside the buildings by guided tour only — tours leave at 1:00 and 2:30. Grounds, walking tour and cemeteries are open any time.",
+ "telephone": "+17244527341",
+ "email": "hmuseum@zoominternet.net",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "218 Mercer Street",
+  "addressLocality": "Harmony",
+  "addressRegion": "PA",
+  "postalCode": "16037",
+  "addressCountry": "US"
+ },
+ "sameAs": [
+  "https://www.instagram.com/historicharmonymuseum/"
+ ],
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+   ],
+   "opens": "13:00",
+   "closes": "16:00"
+  }
+ ],
+ "specialOpeningHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2026-11-26",
+   "validThrough": "2026-11-27",
+   "opens": "00:00",
+   "closes": "00:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2026-12-24",
+   "validThrough": "2026-12-26",
+   "opens": "00:00",
+   "closes": "00:00"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "validFrom": "2027-01-01",
+   "validThrough": "2027-03-31",
+   "opens": "00:00",
+   "closes": "00:00"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -426,17 +486,14 @@ section.spot{padding:0}
   </div>
   <div class="bottom">
     <span>&copy; 2026 Historic Harmony, Inc.</span>
-    <span><a href="privacy.html">Privacy</a><span class="proto"> · Preview — not the live site</span></span>
+    <span><a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 
-<div class="note proto">
-  All photography served locally from assets/originals (downloaded from harmonymuseum.org) — these are the museum's own files.<br>
-  Most were uploaded in 2019 and are 1024px wide; they hold up at these crop sizes but not full-bleed on a large display.
-</div>
 
 <script src="data/site.js?v=26"></script>
 <script src="assets/site.js?v=8"></script>
+<script src="assets/schema.js?v=1"></script>
 <script>
 /* Event spotlight — shows the current record from SITE.spotlight, if any */
 (function () {

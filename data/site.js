@@ -75,15 +75,11 @@ window.SITE = {
     capacityPerTour: null          /* museum hasn't set a number (2026-09-15); null = don't show one */
   },
 
-  /* Closures are dated records. The old site's bug — a "reopening March 3, 2026"
-     banner still up in August — cannot happen here: the first record below IS that
-     banner, and it stopped rendering on March 3 with no one lifting a finger.
+  /* Closures are dated records. A banner shows only between its start and end dates,
+     then stops by itself — so an old "reopening on…" notice can never be left up.
+     Once a closure is over, delete its record: search tools read this file too.
      Test any date with ?today=YYYY-MM-DD in the URL. */
   closures: [
-    {
-      start: "2025-11-20", end: "2026-03-02",
-      message: "The museum is closed for the season — reopening March 3, 2026. Walking tour and grounds remain open."
-    },
     /* Confirmed 2026-10-27: closed Nov 26–27 for Thanksgiving. */
     {
       start: "2026-11-26", end: "2026-11-27",

@@ -60,6 +60,99 @@
 .reel.loaded{aspect-ratio:auto;background:transparent}
 .reel.loaded button{display:none}
 </style>
+<script type="application/ld+json" id="schema">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Event",
+   "name": "Weihnachtsmarkt — German Christmas Market",
+   "startDate": "2026-11-14T10:00:00-05:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Downtown Harmony",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Harmony",
+     "addressRegion": "PA",
+     "postalCode": "16037",
+     "addressCountry": "US"
+    }
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Harmony Museum",
+    "url": "https://harmonymuseum.org/"
+   },
+   "endDate": "2026-11-14T18:00:00-05:00",
+   "description": "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
+   "url": "https://harmonymuseum.org/news.html#weihnachtsmarkt",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.eventbrite.com/e/christmas-market-tickets-2001402543885"
+   }
+  },
+  {
+   "@type": "Event",
+   "name": "Weihnachtsmarkt — German Christmas Market, day two",
+   "startDate": "2026-11-15T12:00:00-05:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Downtown Harmony",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Harmony",
+     "addressRegion": "PA",
+     "postalCode": "16037",
+     "addressCountry": "US"
+    }
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Harmony Museum",
+    "url": "https://harmonymuseum.org/"
+   },
+   "endDate": "2026-11-15T16:00:00-05:00",
+   "description": "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
+   "url": "https://harmonymuseum.org/news.html#weihnachtsmarkt",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.eventbrite.com/e/christmas-market-tickets-2001402543885"
+   }
+  },
+  {
+   "@type": "Event",
+   "name": "Silvester — New Year's Eve, German style",
+   "startDate": "2026-12-31T15:30:00-05:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Downtown Harmony",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Harmony",
+     "addressRegion": "PA",
+     "postalCode": "16037",
+     "addressCountry": "US"
+    }
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Harmony Museum",
+    "url": "https://harmonymuseum.org/"
+   },
+   "endDate": "2026-12-31T18:00:00-05:00",
+   "description": "The ball drops and the fireworks begin at 6 p.m.",
+   "url": "https://harmonymuseum.org/news.html#silvester"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="closure" id="closureBanner" role="status"></div>
@@ -133,7 +226,6 @@
     </div>
   </article>
 
-  <p class="proto todo" style="margin-top:30px">TODO: the old site also has two past event posts (America 250, June 2026; Vintage Harmony wine evening, Aug 2026) — archived, not carried over. Future posts: add an article block here and, for dated events, a line in data/site.js.</p>
 </main>
 
 <footer class="site">
@@ -178,11 +270,12 @@
   </div>
   <div class="bottom">
     <span>&copy; 2026 Historic Harmony, Inc.</span>
-    <span><a href="privacy.html">Privacy</a><span class="proto"> · Preview — not the live site</span></span>
+    <span><a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 <script src="data/site.js?v=26"></script>
 <script src="assets/site.js?v=8"></script>
+<script src="assets/schema.js?v=1"></script>
 <script>
 (function(){
   var S = window.SITE, today = window.SITE_TODAY || new Date();

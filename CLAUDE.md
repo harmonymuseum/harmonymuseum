@@ -20,6 +20,7 @@ about a minute.** There is no staging: what you push is what visitors see.
 | A page's words | the `.html` file | Pages are self-contained; shared bits are in `assets/`. |
 | Footer (all pages at once) | `tools/apply_footer.py` → then run it | Never edit the footer in individual pages. |
 | Top menus (which links each page shows) | `data/site.js` → `links`, `menus` | Each link defined once; each page lists the links it shows. Live at once. Then `python3 tools/apply_menus.py` refreshes the no-JavaScript copy inside each page (check.py warns until you do). Never edit a page's `<nav>` by hand. |
+| What search engines and AI answers are told (hours, address, phone, events) | nothing by hand: it is built from `data/site.js` | After changing hours, closures, contact details or events, run `python3 tools/apply_schema.py` (check.py fails until you do). The code is `assets/schema.js`; the block is in the `<head>` of `index.html` (museum) and `news.html` (events). |
 | Colors | `assets/tokens.css` | The only place a color may be defined. |
 | Text a news post | `news.html` | Add an `<article class="post">`; dated events also go in `data/site.js`. |
 
@@ -62,6 +63,12 @@ python3 -c "import json;d=json.load(open('data/walking-tour.json',encoding='utf-
 11. Don't link to `harmonybusinessassociation.com` — the domain was hijacked (gambling
     redirect, Sept 2026). Link their Facebook page
     (facebook.com/HarmonyBusinessAssociation) until they have a working site.
+
+## What is not published
+
+`_config.yml` keeps the working files (`content/`, `docs/`, `tools/`, `CLAUDE.md`, `REPORT.md`) off
+harmonymuseum.org. `content/live-site/` is a copy of the old website, with its old hours and prices:
+it must never be reachable on the live site. Delete a closure from `data/site.js` once it is over.
 
 ## Checking your work
 

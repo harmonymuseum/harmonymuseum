@@ -68,6 +68,37 @@ if site:
     except Exception as e:
         warn(f"couldn't compare page menus with data/site.js ({e})")
 
+# ── 1b. structured data (JSON-LD): current with data/site.js, and well-formed ─────
+if site:
+    try:
+        sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(ROOT, "tools")); import apply_schema
+        stale = apply_schema.stamp(write=False)
+        if stale: fail("structured data in " + ", ".join(stale) + " is older than data/site.js — run tools/apply_schema.py")
+    except Exception as e:
+        fail(f"couldn't build the structured data — is hours.hoursShort still written like “1–4 p.m.”? ({e})")
+HHMM, STAMP = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$"), re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d-0[45]:00$")
+for f in sorted(glob.glob("*.html")):
+    for raw in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', read(f), re.S):
+        try: d = json.loads(raw)
+        except Exception as e: fail(f"{f}: structured data is not valid JSON ({e})"); continue
+        if d.get("@context") != "https://schema.org": fail(f"{f}: structured data has no schema.org @context")
+        for n in d.get("@graph", [d]):
+            t = n.get("@type")
+            if t == "Museum":
+                for k in ("name", "url", "telephone", "address", "openingHoursSpecification"):
+                    if not n.get(k): fail(f"{f}: Museum structured data is missing `{k}` — check hours and contact in data/site.js")
+                if not all((n.get("address") or {}).get(k) for k in ("streetAddress", "addressLocality", "addressRegion", "postalCode")):
+                    fail(f"{f}: Museum address is incomplete — contact.address must read “street, town, ST 12345”")
+                for o in (n.get("openingHoursSpecification") or []) + (n.get("specialOpeningHoursSpecification") or []):
+                    if not (HHMM.match(o.get("opens", "")) and HHMM.match(o.get("closes", ""))): fail(f"{f}: opening hours have a bad time: {o}")
+                    if not (o.get("dayOfWeek") or (isdate(o.get("validFrom", "")) and isdate(o.get("validThrough", "")))): fail(f"{f}: opening hours have neither days nor dates: {o}")
+            elif t == "Event":
+                for k in ("name", "startDate", "location"):
+                    if not n.get(k): fail(f"{f}: Event structured data is missing `{k}`")
+                if not STAMP.match(n.get("startDate", "")): warn(f"{f}: event “{n.get('name')}” has no start time search engines can read — write time like “10 a.m. – 6 p.m.”")
+                elif n.get("endDate", "9") <= n["startDate"]: fail(f"{f}: event “{n.get('name')}” ends before it starts")
+            else: fail(f"{f}: unexpected structured data type {t}")
+
 # ── 2. walking-tour.js must be the generated copy of walking-tour.json ─────────────
 try:
     j = json.load(open("data/walking-tour.json", encoding="utf-8"))

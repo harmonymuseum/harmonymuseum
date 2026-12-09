@@ -242,9 +242,6 @@ textarea{min-height:120px;resize:vertical}
         <button class="btn" type="submit" style="margin-top:18px">Send request</button>
         <div class="confirm" id="confirm"></div>
       </form>
-      <div class="stubNote proto">
-        <b>Preview.</b> Nothing is sent while <code>prototype</code> is on. On the live site it sends to the form service in <code>forms</code> (or opens an email) — see <code>data/site.js</code>. Booked dates come from <code>venueHolds</code> in <code>data/site.js</code>.
-      </div>
     </div>
     <aside class="aside">
       <div class="frame photo"><img src="assets/originals/venues/aa-mmh.jpg" alt="The Mennonite Meetinghouse with its red shutters"></div>
@@ -307,7 +304,7 @@ textarea{min-height:120px;resize:vertical}
   </div>
   <div class="bottom">
     <span>&copy; 2026 Historic Harmony, Inc.</span>
-    <span><a href="privacy.html">Privacy</a><span class="proto"> · Preview — not the live site</span></span>
+    <span><a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 
@@ -383,7 +380,7 @@ textarea{min-height:120px;resize:vertical}
   f.addEventListener("submit", function(e){
     if (document.documentElement.classList.contains("live")) return;   /* live: SITE_FORM sends it */
     e.preventDefault();
-    c.textContent = "Preview — nothing was sent. On the live site this goes straight to the museum's inbox.";
+    c.textContent = "Test mode: nothing was sent.";
     c.classList.add("show");
   });
 })();

@@ -1,0 +1,11 @@
+# GitHub Pages settings. The site is plain HTML with no build step; this file only lists
+# the working files that must NOT be published on harmonymuseum.org. They stay in the
+# repository. (The archived copy of the old website in content/ still carries the old
+# hours, prices and reopening notices, and search tools were reading it.)
+exclude:
+  - content
+  - docs
+  - tools
+  - CLAUDE.md
+  - REPORT.md
+  - netlify.toml

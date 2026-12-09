@@ -1,5 +1,4 @@
-# While data/site.js has prototype:true every page also carries a noindex meta,
-# so the GitHub Pages preview stays out of search regardless of this file.
+# The working folders below are also left out of the published site (_config.yml).
 User-agent: *
 Allow: /
 Disallow: /content/

@@ -47,7 +47,7 @@ FOOTER = '''<footer class="site">
   </div>
   <div class="bottom">
     <span>&copy; 2026 Historic Harmony, Inc.</span>
-    <span><a href="privacy.html">Privacy</a><span class="proto"> · Preview — not the live site</span></span>
+    <span><a href="privacy.html">Privacy</a></span>
   </div>
 </footer>'''
 
