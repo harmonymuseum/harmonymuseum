@@ -112,9 +112,11 @@ except Exception as e:
 # ── 2. walking-tour.js must be the generated copy of walking-tour.json ─────────────
 try:
     j = json.load(open("data/walking-tour.json", encoding="utf-8"))
+    sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(ROOT, "tools")); import apply_walking_tour
     js = read("data/walking-tour.js")
-    if json.loads(js.split("=", 1)[1].rstrip().rstrip(";")) != j:
-        fail("data/walking-tour.js is out of date — regenerate it from walking-tour.json (see CLAUDE.md)")
+    if js != apply_walking_tour.text():
+        fail("data/walking-tour.js is out of date — run tools/apply_walking_tour.py")
+    if re.search(r"conflicts|museumRuling|extractedFrom|Tues-Sun", js): fail("data/walking-tour.js carries working notes — run tools/apply_walking_tour.py")
     if len(j["stops"]) != 28: fail(f"walking tour has {len(j['stops'])} stops, expected 28")
 except Exception as e:
     fail(f"walking-tour data unreadable: {e}")

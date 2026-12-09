@@ -7,6 +7,7 @@ exclude:
   - docs
   - tools
   - data/geo
+  - data/walking-tour.json
   - CLAUDE.md
   - REPORT.md
   - netlify.toml

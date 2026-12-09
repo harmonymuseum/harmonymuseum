@@ -16,7 +16,7 @@ about a minute.** There is no staging: what you push is what visitors see.
 | Membership/donate checkout links (Zeffy) | `data/site.js` → `giving` | Empty = pages say "call or mail a check". |
 | Where the contact/rental forms send | `data/site.js` → `forms` | Form-service URL (Formspree/Web3Forms). Empty = "Send" opens the visitor's email app. |
 | Old WordPress URLs that forward | `_redirects`, then `python3 tools/make_redirect_stubs.py` | Generates the stub folders (`plan-a-visit/` etc.) and the wildcard map in `404.html`. Never edit the stubs. |
-| Walking-tour stop names/descriptions | `data/walking-tour.json`, then regenerate `data/walking-tour.js` (see below) | |
+| Walking-tour stop names/descriptions | `data/walking-tour.json`, then `python3 tools/apply_walking_tour.py` | Writes `data/walking-tour.js`, the copy the map page loads. Working notes in the JSON are left out of it. |
 | A page's words | the `.html` file | Pages are self-contained; shared bits are in `assets/`. |
 | Footer (all pages at once) | `tools/apply_footer.py` → then run it | Never edit the footer in individual pages. |
 | Top menus (which links each page shows) | `data/site.js` → `links`, `menus` | Each link defined once; each page lists the links it shows. Live at once. Then `python3 tools/apply_menus.py` refreshes the no-JavaScript copy inside each page (check.py warns until you do). Never edit a page's `<nav>` by hand. |
@@ -24,12 +24,6 @@ about a minute.** There is no staging: what you push is what visitors see.
 | A new page | copy an existing page | Then run `python3 tools/apply_canonical.py` (gives the page its canonical link; check.py fails without it) and add it to `sitemap.xml`. |
 | Colors | `assets/tokens.css` | The only place a color may be defined. |
 | Text a news post | `news.html` | Add an `<article class="post">`; dated events also go in `data/site.js`. |
-
-Regenerate the JS copy of the walking-tour data after editing the JSON:
-
-```
-python3 -c "import json;d=json.load(open('data/walking-tour.json',encoding='utf-8'));open('data/walking-tour.js','w',encoding='utf-8').write('window.WALKING_TOUR = '+json.dumps(d,ensure_ascii=False,indent=1)+';\n')"
-```
 
 ## Launch switches in `data/site.js`
 
@@ -67,7 +61,7 @@ python3 -c "import json;d=json.load(open('data/walking-tour.json',encoding='utf-
 
 ## What is not published
 
-`_config.yml` keeps the working files (`content/`, `docs/`, `tools/`, `data/geo/`, `CLAUDE.md`) off
+`_config.yml` keeps the working files (`content/`, `docs/`, `tools/`, `data/geo/`, `data/walking-tour.json`, `CLAUDE.md`) off
 harmonymuseum.org. `content/live-site/` is a copy of the old website, with its old hours and prices:
 it must never be reachable on the live site. Delete a closure from `data/site.js` once it is over.
 
