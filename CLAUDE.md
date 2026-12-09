@@ -99,5 +99,5 @@ That's it — GitHub Pages rebuilds in about a minute. `CNAME` holds the domain;
 
 ## What's still owed by the museum
 
-See `REPORT.md` ("Still open") — Zeffy account, March reopening
+See `REPORT.md` ("Still open"; kept on the project PC, not in this repository) — Zeffy account, March reopening
 date, people per tour, a few photos, and the domain/Bluehost logins for switch-over day.

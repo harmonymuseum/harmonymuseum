@@ -11,7 +11,7 @@ import json, os, time, urllib.request, urllib.parse
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 GEO = os.path.join(ROOT, "data", "geo")
 os.makedirs(GEO, exist_ok=True)
-UA = "harmonymuseum-prototype/0.1 (volunteer museum site redesign; maxedev@gmail.com)"
+UA = "harmonymuseum-prototype/0.1 (volunteer museum site redesign; hmuseum@zoominternet.net)"
 
 def fetch(url, data=None, cache=None):
     path = os.path.join(GEO, cache)
