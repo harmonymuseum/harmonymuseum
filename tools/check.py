@@ -99,6 +99,16 @@ for f in sorted(glob.glob("*.html")):
                 elif n.get("endDate", "9") <= n["startDate"]: fail(f"{f}: event “{n.get('name')}” ends before it starts")
             else: fail(f"{f}: unexpected structured data type {t}")
 
+# ── 1c. every page names its own address as canonical ─────────────────────────────
+try:
+    sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(ROOT, "tools")); import apply_canonical
+    for f in apply_canonical.pages():
+        found = re.findall(r'<link rel="canonical" href="([^"]*)"', read(f))
+        if not found: fail(f"{f}: no canonical link — run tools/apply_canonical.py")
+        elif found != [apply_canonical.expected(f)]: fail(f"{f}: canonical link is {', '.join(found)} but the page lives at {apply_canonical.expected(f)} — run tools/apply_canonical.py")
+except Exception as e:
+    fail(f"couldn't check canonical links ({e})")
+
 # ── 2. walking-tour.js must be the generated copy of walking-tour.json ─────────────
 try:
     j = json.load(open("data/walking-tour.json", encoding="utf-8"))

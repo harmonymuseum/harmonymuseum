@@ -6,6 +6,7 @@ exclude:
   - content
   - docs
   - tools
+  - data/geo
   - CLAUDE.md
   - REPORT.md
   - netlify.toml
