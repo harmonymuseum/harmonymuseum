@@ -161,7 +161,7 @@ window.SITE = {
       start: "2026-12-08", end: "2026-12-31",
       label: "Thursday, December 31\n3:30 – 6 p.m.",
       title: "Silvester — New Year's Eve, German style",
-      text: "In downtown Harmony. We ring in the New Year at 6 p.m.",
+      text: "In downtown Harmony. We ring in the New Year at 6 p.m. Running the Silvester 5K? Race times are under News & events.",
       link: "news.html#silvester",
       linkText: "News & events"
     },
