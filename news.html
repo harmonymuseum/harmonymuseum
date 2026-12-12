@@ -37,7 +37,9 @@
 .lots span,.lots em{display:block}
 .lots span{font-size:15.5px;opacity:.75}
 .lots em{font-size:15.5px;color:var(--madder)}
-.races{margin:22px 0 0;max-width:62ch}
+.silv{display:grid;grid-template-columns:minmax(0,62ch) 340px;justify-content:space-between;gap:40px;align-items:start}
+@media(max-width:860px){.silv{grid-template-columns:1fr;gap:22px}}
+.races{margin:0;max-width:62ch}
 .races h4{font-size:14px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--madder);margin:0 0 10px;font-weight:600}
 .races .ledger{margin:14px 0 18px}
 .races p:last-child{margin:0}
@@ -176,10 +178,11 @@
   <article class="post" id="silvester">
     <span class="date">Thursday, December 31, 2026</span>
     <h3>Silvester at Harmony</h3>
+    <div class="silv">
     <p>Ring in the New Year the German way! Silvester, the German celebration of New Year's Eve, is coming to Harmony. Warm up with a mug of Glühwein and grab a bite to eat, then try your hand at our Christmas tree and wreath toss. Browse the vendors and bring the whole family: there will be activities for the kids, too. Join us in downtown Harmony from 3:30 to 6 p.m. At 6 p.m. the ball drops and the fireworks begin!</p>
     <aside class="aside races" aria-labelledby="racesHead">
       <h4 id="racesHead">Harmony Silvester 5K &amp; 1 Mile</h4>
-      <p>Run the last race of the year! Three races are part of the celebration this year.</p>
+      <p>Run the last race of the year!</p>
       <div class="ledger">
         <div class="row"><span>Harmony Silvester 5K</span><span class="amt">3:30 p.m.</span></div>
         <div class="row"><span>1 Mile Fun Run <small>Run or walk your last mile of the year</small></span><span class="amt">4:15 p.m.</span></div>
@@ -187,6 +190,7 @@
       </div>
       <p><a class="btn" href="https://runsignup.com/Race/PA/Harmony/HarmonySilvester5K" target="_blank" rel="noopener">Race registration</a></p>
     </aside>
+    </div>
   </article>
 
   <article class="post" id="weihnachtsmarkt">
