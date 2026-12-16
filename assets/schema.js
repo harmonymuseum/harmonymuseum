@@ -50,7 +50,10 @@
       email: C.email,
       address: address(S)
     };
-    if (C.instagram) out.sameAs = ["https://www.instagram.com/" + C.instagram + "/"];
+    var same = [];
+    if (C.instagram) same.push("https://www.instagram.com/" + C.instagram + "/");
+    if (C.facebook) same.push(C.facebook);
+    if (same.length) out.sameAs = same;
     if (hrs) {
       out.openingHoursSpecification = [{
         "@type": "OpeningHoursSpecification",

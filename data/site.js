@@ -120,6 +120,7 @@ window.SITE = {
     phoneHref: "tel:+17244527341",
     email: "hmuseum@zoominternet.net",
     instagram: "historicharmonymuseum",
+    facebook: "https://www.facebook.com/p/Historic-Harmony-Museum-61573224032454/",
     directions: "I-79 exits 87–88 · 30 miles north of Pittsburgh"
   },
 
