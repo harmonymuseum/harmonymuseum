@@ -157,7 +157,8 @@ html.live .proto{display:none!important}
       (S.events || []).forEach(function(e){
         if (e.date !== key) return;
         var txt = (e.time ? e.time + " · " : "") + e.title;
-        cell += e.link ? '<a class="tag event" href="' + e.link + '">' + txt + "</a>" : '<span class="tag event">' + txt + "</span>";
+        /* an event with no page of its own links to the Upcoming events list on the news page */
+        cell += '<a class="tag event" href="' + (e.link || "news.html#events") + '">' + txt + "</a>";
       });
       html += cell + "</div>";
     }
