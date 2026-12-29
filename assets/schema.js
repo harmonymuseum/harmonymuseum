@@ -71,7 +71,8 @@
   }
 
   function events(S) {
-    var a = address(S), list = (S.events || []).map(function (e) {
+    /* Undated ("TBD") events are left out: search engines need a real date. */
+    var a = address(S), list = (S.events || []).filter(function (e) { return e.date !== "TBD"; }).map(function (e) {
       var t = clock(e.time), z = offset(e.date), ev = {
         "@type": "Event",
         name: e.title,

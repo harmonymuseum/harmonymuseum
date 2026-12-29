@@ -41,7 +41,9 @@ if site:
         if not (isdate(c.get("start", "")) and isdate(c.get("end", ""))): fail(f"closure has a bad date: {c}")
         elif c["start"] > c["end"]: fail(f"closure ends before it starts: {c}")
     for e in site.get("events", []):
-        if not isdate(e.get("date", "")): fail(f"event has a bad date: {e}")
+        if e.get("date") == "TBD":
+            if not isdate(e.get("after", "")): fail(f"undated event needs after: \"YYYY-MM-DD\" (the event it follows): {e}")
+        elif not isdate(e.get("date", "")): fail(f"event has a bad date: {e}")
         if e.get("link") and e["link"].split("#")[0] and not os.path.exists(e["link"].split("#")[0]): fail(f"event links to a missing page: {e['link']}")
     for h in site.get("venueHolds", []):
         if not isdate(h.get("date", "")): fail(f"venue hold has a bad date: {h}")

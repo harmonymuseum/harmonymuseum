@@ -10,7 +10,7 @@ about a minute.** There is no staging: what you push is what visitors see.
 | You want to change… | Edit this | Notes |
 |---|---|---|
 | Hours, tour times, closures, admission prices | `data/site.js` | **The volunteer file.** Most day-to-day edits are here and nowhere else. |
-| Events (calendar + news "This season") | `data/site.js` → `events[]` | One line per event. Dates are `YYYY-MM-DD`. |
+| Events (calendar + news "Upcoming events") | `data/site.js` → `events[]` | One line per event. Dates are `YYYY-MM-DD`. |
 | Rental fees, venue capacities, booked dates | `data/site.js` → `venues[]`, `venueHolds[]` | |
 | The Instagram post on the homepage | `data/site.js` → `featured[]` | Paste a new post URL; the embed loads on click. |
 | Membership/donate checkout links (Zeffy) | `data/site.js` → `giving` | Empty = pages say "call or mail a check". |

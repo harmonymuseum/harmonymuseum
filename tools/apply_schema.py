@@ -13,7 +13,7 @@ import json, os, re, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
 BLOCK = re.compile(r'<script type="application/ld\+json" id="schema">.*?</script>\n?', re.S)
-LOADER = '<script src="assets/schema.js?v=1"></script>'
+LOADER = '<script src="assets/schema.js?v=3"></script>'
 SITE_JS = re.compile(r'(<script src="assets/site\.js[^"]*"></script>)')
 NODE = ("const w={};global.window=w;require('./data/site.js');const s=require('./assets/schema.js');"
         "const o={};for(const p of s.pages){const d=s.build(w.SITE,p);o[p]=d?s.text(d):null}"
@@ -35,7 +35,7 @@ def stamp(write=True):
         s2 = BLOCK.sub("", s)
         if text:
             s2 = s2.replace("</head>", f'<script type="application/ld+json" id="schema">\n{text}\n</script>\n</head>', 1)
-            if LOADER not in s2:
+            if "assets/schema.js?v=" not in s2:   # any version counts: bumping ?v= by hand must not add a second copy
                 s2 = SITE_JS.sub(lambda m: m.group(1) + "\n" + LOADER, s2, count=1)
         if s2 != s:
             changed.append(page)

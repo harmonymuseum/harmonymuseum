@@ -187,7 +187,10 @@ window.SITE = {
   ],
 
   /* Events — one line each, shown on the calendar and the news page.
-     Optional: link (a page with details), where, note, tickets (an outside ticket page). */
+     Optional: link (a page with details), where, note, tickets (an outside ticket page).
+     Date not set yet? Write date: "TBD" and after: the date of the event it follows in the
+     museum's list — it shows "Date to come" in that spot on the news page, and stays off the
+     calendar until it has a real date. */
   events: [
     { date: "2026-11-14", time: "10 a.m. – 6 p.m.", title: "Weihnachtsmarkt — German Christmas Market",
       where: "Downtown Harmony", link: "news.html#weihnachtsmarkt", note: "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
@@ -196,7 +199,23 @@ window.SITE = {
       where: "Downtown Harmony", link: "news.html#weihnachtsmarkt", note: "Adults $10 · children 12 to 17, seniors 65+ and veterans $5 · children under 12 free",
       tickets: "https://www.eventbrite.com/e/christmas-market-tickets-2001402543885" },
     { date: "2026-12-31", time: "3:30 – 6 p.m.", title: "Silvester — New Year's Eve, German style",
-      where: "Downtown Harmony", link: "news.html#silvester", note: "The ball drops and the fireworks begin at 6 p.m." }
+      where: "Downtown Harmony", link: "news.html#silvester", note: "The ball drops and the fireworks begin at 6 p.m." },
+
+    /* 2027 — list from the museum, 2026-12-29. Times and places to come (TODO). */
+    { date: "2027-02-15", title: "Harmonifest Dinner & Presentation" },
+    { date: "2027-02-20", title: "Washington Cherry Pie Hike" },
+    { date: "2027-03-08", title: "Membership Meeting" },
+    { date: "TBD", after: "2027-03-08", title: "A Taste of Harmony: Food, Wine, & History" },
+    { date: "2027-05-29", title: "Flea Market" },
+    { date: "2027-06-19", title: "History Day" },
+    { date: "2027-06-26", title: "Garden Tour" },
+    { date: "2027-06-30", title: "4th of July Celebration & Fireworks" },
+    { date: "TBD", after: "2027-06-30", title: "Pizza & Beer in the Garden + Bonus Film" },
+    { date: "TBD", after: "2027-06-30", title: "A Taste of Harmony: Food, Wine, & History" },
+    { date: "2027-11-13", title: "Christmas Market" },
+    { date: "2027-11-14", title: "Christmas Market, day two" },
+    { date: "2027-12-08", title: "Potluck Dinner" },
+    { date: "2027-12-31", title: "Silvester" }
   ],
 
   /* Rental venues and fees — confirmed by the museum 2026-09-15. A refundable security
