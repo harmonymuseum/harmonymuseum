@@ -189,7 +189,7 @@ window.SITE = {
   /* Events — one line each, shown on the calendar and the news page.
      Optional: link (a page with details), where, note, tickets (an outside ticket page).
      Date not set yet? Write date: "TBD" and after: the date of the event it follows in the
-     museum's list — it shows "Date to come" in that spot on the news page, and stays off the
+     museum's list — it shows "Date TBD" in that spot on the news page, and stays off the
      calendar until it has a real date. */
   events: [
     { date: "2026-11-14", time: "10 a.m. – 6 p.m.", title: "Weihnachtsmarkt — German Christmas Market",
@@ -213,7 +213,7 @@ window.SITE = {
     { date: "TBD", after: "2027-06-30", title: "Pizza & Beer in the Garden + Bonus Film" },
     { date: "TBD", after: "2027-06-30", title: "A Taste of Harmony: Food, Wine, & History" },
     { date: "2027-11-13", title: "Christmas Market" },
-    { date: "2027-11-14", title: "Christmas Market, day two" },
+    { date: "2027-11-14", title: "Christmas Market" },
     { date: "2027-12-08", title: "Potluck Dinner" },
     { date: "2027-12-31", title: "Silvester" }
   ],

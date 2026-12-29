@@ -16,8 +16,18 @@
 <style>
 /* Upcoming events: a compact box like the Silvester race box; two columns on wide screens */
 .upcoming{margin:20px 0 48px}
-.upcoming .evcols{columns:2;column-gap:44px;column-rule:1px solid var(--rule)}
-@media(max-width:760px){.upcoming .evcols{columns:1}}
+.upcoming .evcols{display:grid;grid-template-columns:1fr 1fr}
+.upcoming .evcol:first-child{padding-right:22px}
+.upcoming .evcol:nth-child(2){border-left:1px solid var(--rule);padding-left:22px}
+.upcoming .evcol:only-child{grid-column:1 / -1;padding-right:0}
+@media(max-width:760px){
+  .upcoming .evcols{grid-template-columns:1fr}
+  .upcoming .evcol:first-child{padding-right:0}
+  .upcoming .evcol:nth-child(2){border-left:0;padding-left:0}
+  .upcoming .evcol:nth-child(2) .yr:first-child:not(.cont){margin-top:22px}
+  .upcoming .yr.cont{display:none}
+  .upcoming .yr.cont + .ledger{border-top:0}
+}
 .upcoming .yr{font-size:14px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--madder);margin:0 0 6px;font-weight:600;break-after:avoid}
 .upcoming .ledger{margin:0 0 22px}
 .upcoming .ledger:last-child{margin-bottom:0}
@@ -349,7 +359,7 @@
   },
   {
    "@type": "Event",
-   "name": "Christmas Market, day two",
+   "name": "Christmas Market",
    "startDate": "2027-11-14",
    "eventStatus": "https://schema.org/EventScheduled",
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -555,7 +565,7 @@
     <span><a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
-<script src="data/site.js?v=30"></script>
+<script src="data/site.js?v=31"></script>
 <script src="assets/site.js?v=8"></script>
 <script src="assets/schema.js?v=3"></script>
 <script>
@@ -568,21 +578,35 @@
   function key(e){ return e.date === "TBD" ? e.after + "~" : e.date; }
   var up = (S.events || []).filter(function(e){ return e.date === "TBD" || new Date(e.date + "T23:59:59") >= today; })
     .sort(function(a, b){ return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; });
-  /* One compact row per event (title left, date right), grouped under a year label. */
+  /* One compact row per event (title left, date right), grouped under a year label, split into
+     two columns of about equal height. The second column repeats its year label at the top
+     ("cont"); on a phone the columns stack, so that repeat is hidden there. */
+  function extraOf(e){ return [e.time, e.where, e.note].filter(Boolean).join(" · "); }
+  var total = 0, w = up.map(function(e, i){
+    var n = 1 + (extraOf(e) ? 0.6 : 0) + (i === 0 || key(e).slice(0, 4) !== key(up[i-1]).slice(0, 4) ? 0.8 : 0);
+    total += n; return n;
+  });
+  var split = up.length, run = 0;
+  for (var i = 0; i < up.length; i++) { if (run + w[i] / 2 > total / 2) { split = i; break; } run += w[i]; }
+  if (up.length < 6) split = up.length;            /* a short list stays in one column */
   var year = "", html = "";
-  up.forEach(function(e){
+  up.forEach(function(e, i){
     var y = key(e).slice(0, 4), d = new Date(e.date + "T12:00:00");
-    if (y !== year) { html += (year ? "</div>" : "") + '<h3 class="yr">' + y + '</h3><div class="ledger">'; year = y; }
-    var extra = [e.time, e.where, e.note].filter(Boolean).join(" · ");
+    if (i === split) { html += '</div></div><div class="evcol">'; year = ""; }
+    if (y !== year) {
+      var cont = i === split && i > 0 && key(up[i-1]).slice(0, 4) === y;
+      html += (year ? "</div>" : "") + '<h3 class="yr' + (cont ? " cont" : "") + '">' + y + '</h3><div class="ledger">'; year = y;
+    }
+    var extra = extraOf(e);
     var acts = (e.tickets ? '<a class="go" href="' + e.tickets + '" target="_blank" rel="noopener">Tickets on Eventbrite &rarr;</a>' : "") +
       /* no "Details" link when the details are further down this same page */
       (e.link && e.link.indexOf("news.html") !== 0 ? '<a class="go" href="' + e.link + '">Details &rarr;</a>' : "");
-    var when = e.date === "TBD" ? '<span class="amt tbd">Date to come</span>'
+    var when = e.date === "TBD" ? '<span class="amt tbd">Date TBD</span>'
       : '<span class="amt">' + fmt.format(d) + '<small>' + dow.format(d) + '</small></span>';
     html += '<div class="row"><span>' + e.title + (extra ? '<small>' + extra + '</small>' : "") +
       (acts ? '<span class="acts">' + acts + '</span>' : "") + '</span>' + when + '</div>';
   });
-  document.getElementById("upcoming").innerHTML = up.length ? '<div class="evcols">' + html + '</div></div>'
+  document.getElementById("upcoming").innerHTML = up.length ? '<div class="evcols"><div class="evcol">' + html + '</div></div></div>'
     : '<p>Nothing scheduled yet — check the <a href="calendar.html">calendar</a> for tour days.</p>';
 })();
 /* Christmas Market reel — Instagram's embed loads only when the visitor clicks (same as the homepage) */
