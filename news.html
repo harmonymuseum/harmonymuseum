@@ -14,15 +14,19 @@
 <link rel="stylesheet" href="assets/footer.css">
 <link rel="stylesheet" href="assets/inner.css">
 <style>
-.upcoming{border-top:2px solid var(--ink);margin:20px 0 48px}
-.ev{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
-.ev .d{font-family:"Bodoni Moda",serif;font-variation-settings:"opsz" 12;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
-.ev .d small{display:block;font-family:"Archivo Narrow",sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.55;margin-top:3px}
-.ev .t{font-size:17.5px}
-.ev .t small{display:block;font-size:14.5px;opacity:.65;margin-top:2px}
-.ev .go{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.13em;font-size:10.5px;font-weight:600;color:var(--madder);text-decoration:none;white-space:nowrap}
-.ev .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-@media(max-width:600px){.ev{grid-template-columns:1fr;gap:4px}.ev .acts{flex-direction:row;align-items:baseline;gap:18px}}
+/* Upcoming events: a compact box like the Silvester race box; two columns on wide screens */
+.upcoming{margin:20px 0 48px}
+.upcoming .evcols{columns:2;column-gap:44px;column-rule:1px solid var(--rule)}
+@media(max-width:760px){.upcoming .evcols{columns:1}}
+.upcoming .yr{font-size:14px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--madder);margin:0 0 6px;font-weight:600;break-after:avoid}
+.upcoming .ledger{margin:0 0 22px}
+.upcoming .ledger:last-child{margin-bottom:0}
+.upcoming .row{break-inside:avoid;padding:10px 0;font-size:16.5px}
+.upcoming .row .amt{text-align:right;font-size:18px;line-height:1.15}
+.upcoming .row .amt small{font-family:"Archivo Narrow",sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.55;margin-top:2px}
+.upcoming .row .amt.tbd{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.6}
+.upcoming .acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+.upcoming .go{font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.13em;font-size:10.5px;font-weight:600;color:var(--madder);text-decoration:none;white-space:nowrap}
 .post{padding:34px 0;border-top:1px solid var(--rule);scroll-margin-top:20px}
 .post:first-of-type{border-top:2px solid var(--ink)}
 .post .date{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--madder);font-weight:600;display:block;margin-bottom:8px}
@@ -428,7 +432,7 @@
 <main class="page">
   <span class="lbl eyebrow">Mark your calendar</span>
   <h2 class="title">Upcoming events</h2>
-  <div class="upcoming" id="upcoming"></div>
+  <div class="aside upcoming" id="upcoming"></div>
 
   <article class="post" id="silvester">
     <div class="silv">
@@ -564,17 +568,22 @@
   function key(e){ return e.date === "TBD" ? e.after + "~" : e.date; }
   var up = (S.events || []).filter(function(e){ return e.date === "TBD" || new Date(e.date + "T23:59:59") >= today; })
     .sort(function(a, b){ return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; });
-  document.getElementById("upcoming").innerHTML = up.length ? up.map(function(e){
-    var d = new Date(e.date + "T12:00:00");
-    var when = e.date === "TBD" ? 'Date to come<small>' + (e.time || "") + '</small>'
-      : fmt.format(d) + '<small>' + dow.format(d) + (e.time ? "<br>" + e.time : "") + '</small>';
-    return '<div class="ev"><div class="d">' + when + '</div>' +
-      '<div class="t">' + e.title + (e.where || e.note ? '<small>' + [e.where, e.note].filter(Boolean).join(" · ") + '</small>' : "") + '</div>' +
-      '<div class="acts">' +
-      (e.tickets ? '<a class="go" href="' + e.tickets + '" target="_blank" rel="noopener">Tickets on Eventbrite &rarr;</a>' : "") +
+  /* One compact row per event (title left, date right), grouped under a year label. */
+  var year = "", html = "";
+  up.forEach(function(e){
+    var y = key(e).slice(0, 4), d = new Date(e.date + "T12:00:00");
+    if (y !== year) { html += (year ? "</div>" : "") + '<h3 class="yr">' + y + '</h3><div class="ledger">'; year = y; }
+    var extra = [e.time, e.where, e.note].filter(Boolean).join(" · ");
+    var acts = (e.tickets ? '<a class="go" href="' + e.tickets + '" target="_blank" rel="noopener">Tickets on Eventbrite &rarr;</a>' : "") +
       /* no "Details" link when the details are further down this same page */
-      (e.link && e.link.indexOf("news.html") !== 0 ? '<a class="go" href="' + e.link + '">Details &rarr;</a>' : "") + '</div></div>';
-  }).join("") : '<div class="ev"><div class="t">Nothing scheduled yet — check the <a href="calendar.html">calendar</a> for tour days.</div></div>';
+      (e.link && e.link.indexOf("news.html") !== 0 ? '<a class="go" href="' + e.link + '">Details &rarr;</a>' : "");
+    var when = e.date === "TBD" ? '<span class="amt tbd">Date to come</span>'
+      : '<span class="amt">' + fmt.format(d) + '<small>' + dow.format(d) + '</small></span>';
+    html += '<div class="row"><span>' + e.title + (extra ? '<small>' + extra + '</small>' : "") +
+      (acts ? '<span class="acts">' + acts + '</span>' : "") + '</span>' + when + '</div>';
+  });
+  document.getElementById("upcoming").innerHTML = up.length ? '<div class="evcols">' + html + '</div></div>'
+    : '<p>Nothing scheduled yet — check the <a href="calendar.html">calendar</a> for tour days.</p>';
 })();
 /* Christmas Market reel — Instagram's embed loads only when the visitor clicks (same as the homepage) */
 (function(){
