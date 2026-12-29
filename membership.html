@@ -28,6 +28,12 @@
 .join{background:var(--paper);padding:24px 26px;margin:30px 0 0}
 .join h3{font-size:22px;margin-bottom:8px}
 .join p{margin:0 0 10px}
+.meet{border-top:2px solid var(--ink);margin:40px 0 0;padding-top:14px}
+.meet .lbl{color:var(--madder);display:block;margin-bottom:6px}
+.meet .when{font-family:"Bodoni Moda",serif;font-variation-settings:"opsz" 20;font-size:28px;font-weight:600;line-height:1.15;margin:0}
+.meet .more{font-size:16px;opacity:.75;margin:6px 0 0}
+.meet .go{display:inline-block;margin-top:10px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:600;color:var(--madder);text-decoration:none}
+@media(max-width:520px){.meet .when{font-size:24px;font-variation-settings:"opsz" 12}}
 </style>
 </head>
 <body>
@@ -64,6 +70,9 @@
     <li>Gatherings and special programs</li>
     <li>First call to volunteer for events, or to train as a docent and share the town's history with visitors</li>
   </ul>
+
+  <!-- Filled from data/site.js events[]: the next event whose title says "Membership Meeting". Hidden when there is none. -->
+  <div class="meet" id="meeting" hidden></div>
 
 </main>
 
@@ -125,6 +134,21 @@
     : '<h3>How to join</h3><p>Call the office at <a href="' + S.contact.phoneHref + '">' + S.contact.phone + '</a> (' + S.hours.days + ', ' + S.hours.hoursShort +
       '), stop by the museum, or mail a check with your name, address and the membership level to:</p><p><b>' + G.checksTo + '</b></p>' +
       '<p class="proto" style="font-size:14px;opacity:.7">Online signup (Zeffy) appears here automatically once <code>giving.membershipUrl</code> is set in data/site.js — the museum needs to create the Zeffy account first.</p>';
+})();
+/* Next membership meeting — read from the events list, so it updates itself */
+(function(){
+  var S = window.SITE, today = window.SITE_TODAY || new Date(), box = document.getElementById("meeting");
+  var next = (S.events || []).filter(function(e){
+    return /membership meeting/i.test(e.title) && e.date !== "TBD" && new Date(e.date + "T23:59:59") >= today;
+  }).sort(function(a, b){ return a.date < b.date ? -1 : 1; })[0];
+  if (!next) return;
+  var d = new Date(next.date + "T12:00:00");
+  var more = [next.time, next.where, next.note].filter(Boolean).join(" · ");
+  box.innerHTML = '<span class="lbl">Next membership meeting</span>' +
+    '<p class="when">' + d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + '</p>' +
+    (more ? '<p class="more">' + more + '</p>' : "") +
+    '<a class="go" href="news.html#events">All upcoming events &rarr;</a>';
+  box.hidden = false;
 })();
 </script>
 </body>
