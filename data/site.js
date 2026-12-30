@@ -21,7 +21,7 @@ window.SITE = {
      ("#name" jumps to a spot on the same page). `menus` lists, page by page, which links that
      page's top bar shows, in order. To add a new page to the menus: add one line to `links`,
      then add its name to each menu it belongs in. Changes show on the live site right away.
-     (The home page's "Plan a visit" button is separate and stays as it is. Its History link shows
+     (The home page's "Plan a Visit" button is separate and stays as it is. Its History link shows
      only in the drop-down menu; on wide screens History is in the dark strip at the very top.) */
   links: {
     visit:        ["Visit", "visit.html"],

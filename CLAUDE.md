@@ -39,7 +39,7 @@ about a minute.** There is no staging: what you push is what visitors see.
    from the museum. If something is unknown, leave a `TODO` comment or ask; don't guess.
 2. **American English.** request (not enquiry), check (not cheque), rent (not hire), mail (not post).
 3. **Don't promise online booking** while reservations are phone-only — no "book now",
-   "book online", "buy tickets online", "reserve online". Say "Plan a visit", "call to
+   "book online", "buy tickets online", "reserve online". Say "Plan a Visit", "call to
    reserve", "just turn up". The word "tickets" by itself is fine (events have tickets).
 4. **The buildings are seen by guided tour only** (1:00 and 2:30, Tue–Sat); outdoors is
    open any time. Say both halves together wherever hours appear.

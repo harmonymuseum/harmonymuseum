@@ -225,7 +225,7 @@ footer{{padding:30px 0 50px;font-family:"Archivo Narrow",sans-serif;font-size:14
   </div>
   <p>This is the logo file the website uses. It is a grey mark made for light backgrounds: place it on White or Paper. The site files hold no light version for dark backgrounds, so on a dark panel set the name in Bodoni Moda instead.</p>
   <h3 style="font-size:24px;margin:30px 0 12px">Buttons</h3>
-  <div class="btns"><span class="btn">Plan a visit</span><span class="btn ghost">Walking tour</span></div>
+  <div class="btns"><span class="btn">Plan a Visit</span><span class="btn ghost">Walking tour</span></div>
   <p>One solid red button per block, for the one thing you most want people to do. Anything else nearby is an outlined button or a plain link.</p>
 </div></section>
 
@@ -245,7 +245,7 @@ footer{{padding:30px 0 50px;font-family:"Archivo Narrow",sans-serif;font-size:14
   <h2>How the museum says things</h2>
   <ul class="rules">
     <li><b>Say both halves of the hours.</b> {esc(H["note"])}</li>
-    <li><b>Tours are reserved by phone.</b> Write “Plan a visit” or “Call to reserve”, with {esc(C["phone"])}. Don't write “book online” or “buy tickets online” for tours. Events can have tickets.</li>
+    <li><b>Tours are reserved by phone.</b> Write “Plan a Visit” or “Call to reserve”, with {esc(C["phone"])}. Don't write “book online” or “buy tickets online” for tours. Events can have tickets.</li>
     <li><b>American English.</b> Request, check, rent, mail.</li>
     <li><b>Facts come from the museum.</b> Prices, hours, dates and names are never guessed. If it isn't confirmed, leave it out.</li>
     <li><b>Volunteers and docents aren't named</b> in public material without the museum's say-so.</li>
