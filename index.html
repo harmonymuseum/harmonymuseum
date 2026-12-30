@@ -68,6 +68,9 @@ html.live .proto{display:none!important}
 .menuBtn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menuBtn[aria-expanded="true"] span:nth-child(3){top:21.5px;transform:rotate(-45deg)}
 .mast nav .ctaRow{display:none}
+/* History: in the dark strip on wide screens, in the drop-down menu everywhere else */
+@media(min-width:981px){.mast nav a[href="history.html"]{display:none}}
+@media(max-width:980px){.util a[href="history.html"]{display:none}}
 @media(max-width:980px){
   .mast .wrap{height:64px;gap:12px}
   .mast .logo{height:38px}
@@ -251,18 +254,14 @@ section.spot{padding:0}
 <div class="util">
   <div class="wrap">
     <span class="open" id="openLine">Tuesday – Saturday, 1–4 p.m.</span>
-    <span class="right"><a href="visit.html#hours">Hours &amp; admission</a><a href="membership.html">Become a member</a><a href="donate.html">Donate</a><a href="rental.html">Host an event</a></span>
+    <span class="right"><a href="visit.html#hours">Hours &amp; admission</a><a href="history.html">History</a><a href="membership.html">Become a member</a><a href="donate.html">Donate</a><a href="rental.html">Host an event</a></span>
   </div>
 </div>
 
 <header class="mast">
   <div class="wrap">
     <a href="#"><img class="logo" src="assets/originals/aa-logo.png" alt="Harmony Museum"></a>
-    <nav id="mainNav">
-      <a href="properties.html">Properties</a><a href="walkingtour.html">Walking tour</a>
-      <a href="rental.html">Rentals</a><a href="shop.html">Shop</a><a href="history.html">History</a><a href="get-involved.html">Get involved</a>
-      <a class="btn ctaRow" href="visit.html">Plan a visit</a>
-    </nav>
+    <nav id="mainNav"><a href="properties.html">Properties</a><a href="walkingtour.html">Walking tour</a><a href="news.html">News &amp; events</a><a href="rental.html">Rentals</a><a href="shop.html">Shop</a><a href="history.html">History</a><a href="get-involved.html">Get involved</a><a class="btn ctaRow" href="visit.html">Plan a visit</a></nav>
     <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span><span></span></button>
     <a class="btn" href="visit.html">Plan a visit</a>
   </div>
@@ -494,7 +493,7 @@ section.spot{padding:0}
 </footer>
 
 
-<script src="data/site.js?v=31"></script>
+<script src="data/site.js?v=32"></script>
 <script src="assets/site.js?v=8"></script>
 <script src="assets/schema.js?v=3"></script>
 <script>

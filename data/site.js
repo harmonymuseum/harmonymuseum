@@ -21,7 +21,8 @@ window.SITE = {
      ("#name" jumps to a spot on the same page). `menus` lists, page by page, which links that
      page's top bar shows, in order. To add a new page to the menus: add one line to `links`,
      then add its name to each menu it belongs in. Changes show on the live site right away.
-     (The home page's "Plan a visit" button is separate and stays as it is.) */
+     (The home page's "Plan a visit" button is separate and stays as it is. Its History link shows
+     only in the drop-down menu; on wide screens History is in the dark strip at the very top.) */
   links: {
     visit:        ["Visit", "visit.html"],
     properties:   ["Properties", "properties.html"],
@@ -30,6 +31,7 @@ window.SITE = {
     history:      ["History", "history.html"],
     calendar:     ["Calendar", "calendar.html"],
     news:         ["News", "news.html"],
+    newsEvents:   ["News & events", "news.html"],
     membership:   ["Membership", "membership.html"],
     donate:       ["Donate", "donate.html"],
     volunteer:    ["Volunteer", "get-involved.html"],
@@ -49,7 +51,7 @@ window.SITE = {
     "get-involved.html" : ["visit", "properties", "history", "membership", "donate", "contact"],
     "harmony-line.html" : ["visit", "properties", "walkingTour", "membership", "contact"],
     "history.html"      : ["visit", "properties", "walkingTour", "rentals", "membership", "contact"],
-    "index.html"        : ["properties", "walkingTour", "rentals", "shop", "history", "getInvolved"],
+    "index.html"        : ["properties", "walkingTour", "newsEvents", "rentals", "shop", "history", "getInvolved"],
     "membership.html"   : ["visit", "properties", "history", "donate", "volunteer", "contact"],
     "news.html"         : ["visit", "calendar", "properties", "history", "membership", "contact"],
     "properties.html"   : ["visit", "walkingTour", "rentals", "history", "membership", "contact"],
