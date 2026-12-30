@@ -35,9 +35,9 @@ FOOTER = '''<footer class="site">
         <li><a href="walkingtour.html">Walking tour</a></li>
         <li><a href="properties.html">Properties</a></li>
         <li><a href="history.html">History</a></li>
-        <li><a href="rental.html">Host an event</a></li>
+        <li><a href="rental.html">Host an Event</a></li>
         <li><a href="calendar.html">Calendar</a></li>
-        <li><a href="news.html">News &amp; events</a></li>
+        <li><a href="news.html">News &amp; Events</a></li>
         <li><a href="membership.html">Membership</a></li>
         <li><a href="donate.html">Donate</a></li>
         <li><a href="get-involved.html">Volunteer</a></li>

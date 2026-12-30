@@ -31,7 +31,7 @@ window.SITE = {
     history:      ["History", "history.html"],
     calendar:     ["Calendar", "calendar.html"],
     news:         ["News", "news.html"],
-    newsEvents:   ["News & events", "news.html"],
+    newsEvents:   ["News & Events", "news.html"],
     membership:   ["Membership", "membership.html"],
     donate:       ["Donate", "donate.html"],
     volunteer:    ["Volunteer", "get-involved.html"],
@@ -164,9 +164,9 @@ window.SITE = {
       start: "2026-12-08", end: "2026-12-31",
       label: "Thursday, December 31\n3:30 – 6 p.m.",
       title: "Silvester — New Year's Eve, German style",
-      text: "In downtown Harmony. We ring in the New Year at 6 p.m.\nRunning the Silvester 5K? Race times are under News & events.",
+      text: "In downtown Harmony. We ring in the New Year at 6 p.m.\nRunning the Silvester 5K? Race times are under News & Events.",
       link: "news.html#silvester",
-      linkText: "News & events"
+      linkText: "News & Events"
     },
     {
       start: "2026-10-01", end: "2026-11-15",
